@@ -1,3 +1,4 @@
+
 const students = [
     {
         name: "ABHI",
@@ -30,11 +31,15 @@ const students = [
         address: "HYD"
     }
 ];
+
+
 const container = document.getElementById("studentContainer");
 
-function displayStudents(studentList){
 
+function displayStudents(studentList) {
+    
     if (studentList.length === 0) {
+   
         container.innerHTML = `
             <div class="no-results">
                 No students found matching your search.
@@ -43,38 +48,41 @@ function displayStudents(studentList){
         return;
     }
 
-    container.innerHTML = studentList.map(function(student){
-
+    const studentCards = studentList.map(function(student) {
         return `
             <div class="card">
                 <h3>${student.name}</h3>
-                <p class="marks-field"><b>Marks:</b> <span class="value">${student.marks}</span></p>
-                <p><b>Class:</b> <span class="value">${student.class}</span></p>
-                <p><b>Address:</b> <span class="value">${student.address}</span></p>
+                <p><b>Marks:</b> ${student.marks}</p>
+                <p><b>Class:</b> ${student.class}</p>
+                <p><b>Address:</b> ${student.address}</p>
             </div>
         `;
+    });
 
-    }).join("");
-
+    
+    container.innerHTML = studentCards.join("");
 }
+
 
 displayStudents(students);
 
-function filterStudents(){
+
+function filterStudents() {
 
     const searchText = document
         .getElementById("search")
         .value
         .toLowerCase();
 
-    const filteredStudents = students.filter(function(student){
-
-        return student.name
+   
+    const filteredStudents = students.filter(function(student) {
+   
+        const matchesName = student.name
             .toLowerCase()
             .includes(searchText);
 
+        return matchesName;
     });
 
     displayStudents(filteredStudents);
-
 }
